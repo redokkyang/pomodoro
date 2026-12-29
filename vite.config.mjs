@@ -9,6 +9,8 @@ import VueRouter from 'vue-router/vite';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // 使用相對路徑，讓網站能部署在 GitHub Pages 的子路徑
+  base: './',
   plugins: [
     VueRouter({ dts: false }),
     Vue({

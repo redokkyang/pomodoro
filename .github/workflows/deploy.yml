@@ -6,6 +6,9 @@ name: Deploy
 on:
   push:
     branches: [main]
+# 允許 Action 推送到 gh-pages 分支
+permissions:
+  contents: write
 # 執行的工作
 jobs:
   # 工作名稱
