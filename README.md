@@ -1,91 +1,59 @@
-# 20261223
+# 刺繡番茄鐘
 
-Scaffolded with Vuetify CLI.
+專注 25 分鐘，繡好一幅作品。
 
-## ❗️ Documentation
+這是用 Vue 3 和 Vuetify 製作的番茄鐘。開始專注後，繡框上的圖案會隨著時間一針一針繡出來；暫停時針會停住，時間到就響鈴，並自動進入休息。
 
-- Primary docs: https://vuetifyjs.com/
-- Getting started guide: https://vuetifyjs.com/en/getting-started/installation/
-- Community support: https://community.vuetifyjs.com/
-- Issue tracker: https://issues.vuetifyjs.com/
+**線上網站**：https://redokkyang.github.io/pomodoro/
 
-## 🧱 Stack
+![專注中的畫面，繡框上的山林露營繡到一半，右邊顯示剩餘時間](docs/focus.jpg)
 
-- Framework: Vue 3 + Vite
-- UI Library: Vuetify
-- Language: JavaScript
-- Package manager: npm
+## 功能
 
-## 🧭 Start Here
+- **番茄鐘**：專注 25 分鐘、休息 5 分鐘，也可以手動改休 15 分鐘
+- **計時操作**：開始、暫停、跳過、重新計時
+- **自動接續**：專注完自動休息；休息完若還有代辦事項，會自動開始下一個
+- **代辦事項**：新增、編輯、刪除，並保存未完成和已完成的紀錄
+- **五種刺繡圖案**：山林露營、燈塔海景、太陽星圖、拱門階梯、雨天書桌，背景會跟著換色
+- **我的繡布牆**：收藏每次專注繡出的作品
+- **聲音**：選擇並試聽鈴聲，也可以開啟雨聲
+- **資料保存**：重新整理後，代辦事項、設定和進度都還在
 
-- Main entry: `src/main.js`
-- Main app component: `src/App.vue`
-- Main styles: `src/styles/`
-- Plugin setup: `src/plugins/`
+| 繡完後自動休息 | 選擇刺繡圖案 |
+| --- | --- |
+| ![休息中的畫面，燈塔海景已經繡完](docs/break.jpg) | ![換圖案的視窗，有五種圖案可以選](docs/patterns.jpg) |
 
-## 📁 Project Structure
+## 使用方式
 
-- `src/main.js` — application entry point
-- `src/App.vue` — root component
-- `src/components/` — reusable Vue components
-- `src/plugins/` — plugin registration and setup
-- `src/styles/` — global styles and theme settings
-- `public/` — static public files
+1. 按「換圖案」選一幅喜歡的作品
+2. 輸入這一輪要做的事，也可以不填
+3. 按「開始專注」
+4. 鈴聲響起後休息一下，再繼續下一輪
 
-## ✨ Enabled Features
+## 使用技術
 
-- ESLint
-- Pinia
-- Vuetify MCP
-- File Router
+| 技術 | 用途 |
+| --- | --- |
+| Vue 3、Vite | 建立網頁與打包 |
+| Vuetify | 介面元件與主題配色 |
+| Pinia | 管理資料，並保存到瀏覽器 |
+| Canvas | 繪製刺繡針跡 |
+| VueUse | 時間到的通知 |
+| PWA | 安裝到裝置與離線快取 |
+| GitHub Actions、GitHub Pages | 自動打包與部署 |
 
-## 💿 Install
-
-Use your selected package manager (npm) to install dependencies:
-
-```bash
-npm install
-```
-
-## 🚀 Quick Start
+## 在自己的電腦執行
 
 ```bash
 npm install
 npm run dev
 ```
 
-## 🏗️ Build
+開發模式為專注 5 秒、休息 3 秒，方便測試。
 
-```bash
-npm run build
-```
+## 專案結構
 
-## 🧪 Available Scripts
-
-- `npm run dev`
-- `npm run build`
-- `npm run preview`
-- `npm run build-only`
-- `npm run type-check`
-- `npm run lint`
-- `npm run lint:fix`
-
-## 🤖 Vuetify MCP Server
-
-This project is configured with the Vuetify Model Context Protocol (MCP) server.
-To install and configure the MCP server for your favorite IDE (Cursor, Trae, Windsurf, VS Code, Claude Desktop, etc.) run:
-
-```bash
-npx -y @vuetify/mcp-cli
-```
-
-This will open an interactive setup wizard to help you connect your AI assistant to the Vuetify ecosystem.
-
-## 💪 Support Vuetify Development
-
-This project uses Vuetify - an MIT licensed Open Source project. We are glad to welcome contributors and any support for ongoing development:
-
-- Contribute to Vuetify and ecosystem projects: https://github.com/vuetifyjs
-- Request enterprise support: https://support.vuetifyjs.com/
-- Sponsor on GitHub: https://github.com/sponsors/vuetifyjs
-- Support on Open Collective: https://opencollective.com/vuetify
+- `src/pages/`：主畫面與計時流程
+- `src/components/`：繡框、進度條和各個視窗
+- `src/embroidery/`：圖案資料與刺繡繪製
+- `src/stores/`：時間、代辦事項、作品和設定
