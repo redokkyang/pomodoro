@@ -1,11 +1,11 @@
-import { fileURLToPath, URL } from 'node:url';
-import Vue from '@vitejs/plugin-vue';
-import Fonts from 'unplugin-fonts/vite';
-import { defineConfig } from 'vite';
-import { VitePWA } from 'vite-plugin-pwa';
-import { VitePluginRadar } from 'vite-plugin-radar';
-import Vuetify, { transformAssetUrls } from 'vite-plugin-vuetify';
-import VueRouter from 'vue-router/vite';
+import { fileURLToPath, URL } from 'node:url'
+import Vue from '@vitejs/plugin-vue'
+import Fonts from 'unplugin-fonts/vite'
+import { defineConfig } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
+import { VitePluginRadar } from 'vite-plugin-radar'
+import Vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
+import VueRouter from 'vue-router/vite'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -23,6 +23,10 @@ export default defineConfig({
       },
     }),
     Fonts({
+      // 粉圓體用在介面，Libre Caslon Text 用來繡時間數字
+      google: {
+        families: ['Huninn', { name: 'Libre Caslon Text', styles: 'wght@700' }],
+      },
       fontsource: {
         families: [
           {
@@ -57,7 +61,7 @@ export default defineConfig({
       // Android 的 PWA 設定
       // 自動產生 site.webmanifest 檔
       manifest: {
-        name: '番茄鐘',
+        name: '刺繡番茄鐘',
         short_name: '番茄鐘',
         icons: [
           {
@@ -71,8 +75,8 @@ export default defineConfig({
             type: 'image/png',
           },
         ],
-        theme_color: '#a99bf7',
-        background_color: '#a99bf7',
+        theme_color: '#2f4a44',
+        background_color: '#2f4a44',
         // 顯示模式
         // https://web.dev/articles/add-manifest?hl=zh-tw#display
         display: 'standalone',
@@ -99,4 +103,4 @@ export default defineConfig({
   server: {
     port: 3000,
   },
-});
+})

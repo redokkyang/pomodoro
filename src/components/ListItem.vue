@@ -1,43 +1,44 @@
 <template>
-  <tr>
-    <td>
+  <li>
+    <template v-if="edit">
       <v-text-field
-        v-if="edit"
         ref="textField"
         v-model="model"
         autofocus
+        class="py-2"
+        density="comfortable"
         hide-details="auto"
-        :rules="[rules.required(), rules.minLength(3)]"
+        label="編輯代辦事項"
+        :rules="itemRules"
         variant="outlined"
+        @keydown.enter="onEnter"
       />
 
-      <template v-else>{{ item.text }}</template>
-    </td>
+      <v-btn aria-label="取消" icon="mdi-undo" @click="cancelEdit"></v-btn>
+      <v-btn aria-label="儲存" icon="mdi-check" @click="submitEdit"></v-btn>
+    </template>
 
-    <td>
-      <template v-if="edit">
-        <v-btn icon="mdi-undo" @click="cancelEdit"></v-btn>
-        <v-btn icon="mdi-check" @click="submitEdit"></v-btn>
-      </template>
+    <template v-else>
+      <span>{{ item.text }}</span>
+      <v-btn :aria-label="`編輯 ${item.text}`" icon="mdi-pencil-outline" @click="startEdit"></v-btn>
 
-      <template v-else>
-        <v-btn icon="mdi-pencil" @click="startEdit"></v-btn>
-        <v-btn icon="mdi-delete" @click="emit('delete')"></v-btn>
-      </template>
-    </td>
-  </tr>
+      <v-btn
+        :aria-label="`刪除 ${item.text}`"
+        icon="mdi-delete-outline"
+        @click="emit('delete')"
+      ></v-btn>
+    </template>
+  </li>
 </template>
 
 <script setup>
 import { ref, useTemplateRef } from 'vue'
-import { useRules } from 'vuetify'
 
-const rules = useRules()
+// 不能空白，也不能只有空格
+const itemRules = [(value) => Boolean(value?.trim()) || '請輸入代辦事項']
 
 const props = defineProps({
-  item: {
-    type: Object,
-  },
+  item: { type: Object, required: true },
 })
 
 const emit = defineEmits(['update', 'delete'])
@@ -47,18 +48,31 @@ const textField = useTemplateRef('textField')
 const edit = ref(false)
 const model = ref('')
 
-const startEdit = () => {
+function startEdit() {
   model.value = props.item.text
   edit.value = true
 }
 
-const cancelEdit = () => {
+function cancelEdit() {
   edit.value = false
 }
 
-const submitEdit = () => {
+function submitEdit() {
   if (!textField.value.isValid) return
-  emit('update', model.value)
+  emit('update', model.value.trim())
   edit.value = false
 }
+
+function onEnter(event) {
+  // 用注音選字時也會按 Enter，這時候還不能儲存
+  if (event.isComposing) return
+  submitEdit()
+}
 </script>
+
+<style scoped>
+span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+</style>
